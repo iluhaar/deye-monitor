@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { displayMode, formatAge, formatNumber, formatTimestamp } from "./helper";
+import { displayBatteryPowerW, displayMode, formatAge, formatNumber, formatTimestamp } from "./helper";
 import Schedule from "./Schedule";
 import type { ScheduleReload } from "./Schedule";
 import ThemeToggle from "./ThemeToggle";
@@ -91,7 +91,7 @@ function App() {
           <dl className="details">
             <div>
               <dt>Battery power</dt>
-              <dd>{formatNumber(telemetry?.battery.powerW ?? null, "W")}</dd>
+              <dd>{formatNumber(displayBatteryPowerW(telemetry?.battery.powerW), "W")}</dd>
             </div>
           </dl>
         </article>

@@ -5,6 +5,14 @@ export function formatNumber(value: number | null, unit: string): string {
   return `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(value)} ${unit}`;
 }
 
+/** Stored power is negative while charging. Display discharge as negative and charge unsigned. */
+export function displayBatteryPowerW(powerW: number | null | undefined): number | null {
+  if (powerW == null || !Number.isFinite(powerW)) {
+    return null;
+  }
+  return powerW === 0 ? 0 : -powerW;
+}
+
 export function formatTimestamp(value: string | null): string {
   if (!value) {
     return "Not available";

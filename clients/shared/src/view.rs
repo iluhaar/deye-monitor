@@ -289,8 +289,8 @@ fn view(state: &MonitorState, cx: &mut Cx<MonitorState>) -> El {
                     .color(theme.text_secondary),
             )
             .child(small_metric(
-                "Battery power · raw W",
-                watts_label(battery.power_w),
+                "Battery power",
+                display_battery_watts(battery.power_w),
                 &theme,
             )),
         &theme,
@@ -498,6 +498,11 @@ fn percent_label(value: Option<f64>) -> String {
 
 fn watts_label(value: Option<f64>) -> String {
     value.map_or_else(|| "—".to_owned(), |value| format!("{value:.0} W"))
+}
+
+/// Stored power is negative while charging. Display discharge as negative and charge unsigned.
+fn display_battery_watts(value: Option<f64>) -> String {
+    watts_label(value.map(|watts| if watts == 0.0 { 0.0 } else { -watts }))
 }
 
 fn volts_label(value: Option<f64>) -> String {
