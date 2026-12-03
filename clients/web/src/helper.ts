@@ -7,7 +7,7 @@ export function formatNumber(value: number | null, unit: string): string {
 
 /** Stored power is negative while charging. Display discharge as negative and charge unsigned. */
 export function displayBatteryPowerW(powerW: number | null | undefined): number | null {
-  if (powerW == null || !Number.isFinite(powerW)) {
+  if (powerW === null || powerW === undefined || !Number.isFinite(powerW)) {
     return null;
   }
   return powerW === 0 ? 0 : -powerW;
