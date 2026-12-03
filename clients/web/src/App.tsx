@@ -1,5 +1,11 @@
 import { useRef } from "react";
-import { displayBatteryPowerW, displayMode, formatAge, formatNumber, formatTimestamp } from "./helper";
+import {
+  displayBatteryPowerW,
+  displayMode,
+  formatAge,
+  formatNumber,
+  formatTimestamp,
+} from "./helper";
 import Schedule from "./Schedule";
 import type { ScheduleReload } from "./Schedule";
 import ThemeToggle from "./ThemeToggle";
