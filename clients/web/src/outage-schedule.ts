@@ -1,3 +1,5 @@
+import { accessFetchInit, forceAccessLogin, shouldForceAccessLogin } from "./access-session";
+
 /** Kyiv city group 4, published by YASNO as 4.1. */
 export const KYIV_OUTAGE_GROUP = "4.1";
 
@@ -283,19 +285,28 @@ export function describeSchedule(
 export async function readTodayOutageSchedule(): Promise<TodayOutageSchedule> {
   let response: Response;
   try {
-    response = await fetch(OUTAGE_SCHEDULE_PATH, { cache: "no-store" });
+    response = await fetch(OUTAGE_SCHEDULE_PATH, accessFetchInit());
   } catch {
     throw new Error("Could not load today's outage schedule.");
   }
+  let payload: unknown;
+  let parsed = false;
+  if (response.type !== "opaqueredirect") {
+    try {
+      payload = await response.json();
+      parsed = true;
+    } catch {
+      parsed = false;
+    }
+  }
+  if (shouldForceAccessLogin(response, payload, parsed)) {
+    return forceAccessLogin();
+  }
+  if (!parsed) {
+    throw new Error("Today's outage schedule is unreadable.");
+  }
   if (!response.ok) {
     throw new Error("Today's outage schedule is unavailable.");
-  }
-
-  let payload: unknown;
-  try {
-    payload = await response.json();
-  } catch {
-    throw new Error("Today's outage schedule is unreadable.");
   }
   const schedule = parseTodayOutageSchedule(payload);
   if (!schedule) {

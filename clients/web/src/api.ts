@@ -1,3 +1,4 @@
+import { accessFetchInit, forceAccessLogin, shouldForceAccessLogin } from "./access-session";
 import { isRecord, isRefreshResult, isTelemetry } from "./api-validation";
 
 export interface GridReading {
@@ -73,19 +74,24 @@ async function request<T>(
 
   let response: Response;
   try {
-    response = await fetch(`/api/v1/${path}`, {
-      ...init,
-      headers,
-      cache: "no-store",
-    });
+    response = await fetch(`/api/v1/${path}`, accessFetchInit({ ...init, headers }));
   } catch {
     throw new ApiError("Could not reach the server. Check the server URL and your connection.");
   }
-
   let payload: unknown;
-  try {
-    payload = await response.json();
-  } catch {
+  let parsed = false;
+  if (response.type !== "opaqueredirect") {
+    try {
+      payload = await response.json();
+      parsed = true;
+    } catch {
+      parsed = false;
+    }
+  }
+  if (shouldForceAccessLogin(response, payload, parsed)) {
+    return forceAccessLogin();
+  }
+  if (!parsed) {
     throw new ApiError(`The server returned an unreadable response (${response.status}).`);
   }
 

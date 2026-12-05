@@ -121,7 +121,8 @@ page and refresh; a non-allowlisted user cannot load the page or assets. Confirm
 unauthenticated API requests hit the login gate, alternate Worker URLs are
 unavailable, and API responses are `no-store`. Check Access authentication logs
 and that the API's per-client IP rate limits still work over the service binding.
-An expired session may surface as an unreadable API response; reload to log in.
+An expired Access session reloads the page so Cloudflare Access can show the
+login screen, instead of leaving an unreadable API error on the dashboard.
 
 The checked-in config does not create an Access application or policy. Do not
 declare the site protected until those live checks pass. To roll back, remove
