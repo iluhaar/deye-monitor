@@ -39,8 +39,8 @@ does not expose solar readings, so the page marks solar as unavailable.
 Measurement freshness is based on the reading's `measuredAt`; `fetchedAt` is
 shown separately as the time the server last collected the data.
 
-Use `npm run typecheck` for TypeScript checking, `npm test` for Worker security
-tests, and `npm run build` to produce the static site in `clients/web/dist`.
+Use `npm run typecheck` for TypeScript checking and `npm run build` to produce
+the static site in `clients/web/dist`.
 All browser API requests are same-origin. In development, Vite proxies them to
 `VITE_SERVER_URL` (default `http://localhost:8787`).
 
@@ -105,7 +105,6 @@ Before deploying:
 
    ```sh
    npm run types
-   npm test
    npm run deploy:check
    npm run deploy
    ```
