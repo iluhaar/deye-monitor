@@ -389,20 +389,13 @@ h1 {
   margin-top: 10px;
 }
 
-.schedule-hours-end {
-  position: absolute;
-  top: 8px;
+.schedule-hours {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
   color: var(--subtle);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
-}
-
-.schedule-hours-end.is-start {
-  left: 0;
-}
-
-.schedule-hours-end.is-end {
-  right: 0;
 }
 
 .schedule-slot-label {

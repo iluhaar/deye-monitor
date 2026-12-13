@@ -12,6 +12,10 @@ export default function ScheduleBar({
 
   return (
     <div className="schedule-track">
+      <div className="schedule-hours">
+        <span>00:00</span>
+        <span>24:00</span>
+      </div>
       <div className="schedule-bar" aria-hidden="true">
         {slots.map((slot) => (
           <span
@@ -28,8 +32,6 @@ export default function ScheduleBar({
         )}
       </div>
       <div className="schedule-slot-labels">
-        <span className="schedule-hours-end is-start">00:00</span>
-        <span className="schedule-hours-end is-end">24:00</span>
         {labeled.map((slot) => (
           <span
             key={`${slot.start}-${slot.end}`}
